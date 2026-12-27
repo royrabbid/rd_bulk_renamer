@@ -1,0 +1,26 @@
+[package]
+name = "rd_bulkrename"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+description = "Rename many files at once, with the window and features of Thunar's Bulk Rename"
+
+[dependencies]
+eframe = { version = "0.38", default-features = false, features = ["glow", "accesskit", "clipboard", "default_fonts", "links", "system_fonts", "wayland", "x11"] }
+rfd = "0.18"
+fancy-regex = "0.14"
+kamadak-exif = "0.6"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+dirs = "7"
+rustix = { version = "1", features = ["fs"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+strip = true
