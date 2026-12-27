@@ -8,8 +8,8 @@ undo what it did. It never connects to the Internet.
 
 ## Download and run
 
-    git clone https://github.com/royrabbid/rd_bulkrename.git
-    cd rd_bulkrename
+    git clone https://github.com/royrabbid/rd_bulk_renamer.git
+    cd rd_bulk_renamer
     ./run.sh
 
 If Git is missing, install it first: `sudo apt install git`.
