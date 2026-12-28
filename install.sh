@@ -65,13 +65,14 @@ exec "$app/rd_bulk_renamer" "\$@"
 EOF
 chmod 755 "$bin"
 
+# The icon has its full path: Plasma can remember that a new icon name was missing.
 cat > "$desktop" <<EOF
 [Desktop Entry]
 Type=Application
 Name=rd_bulk_renamer
 Comment=Rename many files at once
 Exec="$bin" %F
-Icon=rd_bulk_renamer
+Icon=$icons/256x256/apps/rd_bulk_renamer.png
 Terminal=false
 Categories=Utility;FileTools;
 Keywords=bulk;rename;renamer;files;number;replace;
