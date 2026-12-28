@@ -1,4 +1,4 @@
-# RD Bulk Rename
+# rd_bulk_renamer
 
 Renames many files at once, with the window and features of Thunar's Bulk Rename. It is a
 program of its own: it does not need Thunar, and your file manager stays as it is.
@@ -19,14 +19,14 @@ needs the Internet, may ask for your password, and takes a few minutes. After th
 starts straight away.
 
 The first run also creates a shortcut with the app's icon,
-`launcher/rd_bulkrename.desktop`. Double-click it to start the app. If you move the
+`launcher/rd_bulk_renamer.desktop`. Double-click it to start the app. If you move the
 folder, run `./launcher/make-shortcut.sh`.
 
 ## Add it to your apps
 
     ./install.sh
 
-It then appears as **RD Bulk Rename** in the app launcher. To remove it, run
+It then appears as **rd_bulk_renamer** in the app launcher. To remove it, run
 `./install.sh --uninstall`.
 
 To only build it, with its tests, run `./build-release.sh`.
@@ -75,19 +75,19 @@ order decides the numbers. The button with the question mark explains each choic
 Keys: `Ctrl+O` add files, `Ctrl+A` select all, `Delete` take off the list, `Ctrl+Z` undo,
 `Esc` close.
 
-Files can also be given when starting it: `rd_bulkrename *.jpg`.
+Files can also be given when starting it: `rd_bulk_renamer *.jpg`.
 
 ## Code
 
 `src/rules.rs` makes the new names, and `src/files.rs` finds conflicts, renames and undoes.
 `src/app.rs` is the window and `src/look.rs` its colours and icons. The settings are in
-`~/.config/rd_bulkrename/settings.json`.
+`~/.config/rd_bulk_renamer/settings.json`.
 
 ## License
 
 Copyright (C) 2026 Rod (royrabbid)
 
-RD Bulk Rename is free software: you can use, share and change it under the terms of
+rd_bulk_renamer is free software: you can use, share and change it under the terms of
 the [GNU General Public License](LICENSE), version 3 or, at your option, any later
 version. If you share a changed version, it must stay free under the same license,
 with its source code available. It comes with no warranty.

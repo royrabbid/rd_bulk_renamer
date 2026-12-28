@@ -2,9 +2,9 @@
 # Starts the release build, or else the installed app. Without both, or if any library it needs is missing,
 # run.sh installs what is missing and builds it first.
 project="$(dirname "$(dirname "$(readlink -f "$0")")")"
-app="$project/target/release/rd_bulkrename"
+app="$project/target/release/rd_bulk_renamer"
 # Without a build, the copy made by install.sh does the same.
-installed="$HOME/.local/bin/rd_bulkrename"
+installed="$HOME/.local/bin/rd_bulk_renamer"
 [ ! -x "$app" ] && [ -x "$installed" ] && exec "$installed" "$@"
 . "$project/deps.sh"
 if [ ! -x "$app" ] || ! libs_ok; then

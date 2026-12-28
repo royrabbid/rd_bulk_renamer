@@ -2,8 +2,8 @@
 use crate::look::{self, BACK, DIM, EDGE, Icon, LIST, RED, SELECTED, TEXT, bold, cell, font, grey, tool};
 use chrono::{DateTime, Local};
 use eframe::egui::{self, Align, Button, Color32, Frame, Id, Key, Layout, Modifiers, Panel, Rect, RichText, ScrollArea, Sense, Stroke, StrokeKind, Ui, pos2, vec2};
-use rd_bulkrename::files::{self, Answer, Folders, Item, Steps};
-use rd_bulkrename::rules::{Case, Digits, Mode, Order, Part, Put, Rules, Side, When};
+use rd_bulk_renamer::files::{self, Answer, Folders, Item, Steps};
+use rd_bulk_renamer::rules::{Case, Digits, Mode, Order, Part, Put, Rules, Side, When};
 use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 use std::sync::mpsc::{Receiver, Sender, channel};
@@ -55,9 +55,9 @@ pub struct App {
 }
 
 fn settings() -> PathBuf {
-    match std::env::var_os("RD_BULKRENAME_DIR") {
+    match std::env::var_os("RD_BULK_RENAMER_DIR") {
         Some(d) => PathBuf::from(d),
-        None => dirs::config_dir().unwrap_or_else(|| ".".into()).join("rd_bulkrename"),
+        None => dirs::config_dir().unwrap_or_else(|| ".".into()).join("rd_bulk_renamer"),
     }
     .join("settings.json")
 }
@@ -298,7 +298,7 @@ impl App {
                 self.undo();
             }
             ui.add_space(8.0);
-            if tool(ui, Icon::About, true, false, "About Bulk Rename").clicked() {
+            if tool(ui, Icon::About, true, false, "About rd_bulk_renamer").clicked() {
                 self.dialog = Some(Dialog::About);
             }
         });
@@ -603,7 +603,7 @@ impl App {
                     format!("The reason: {why}.\n\nYou can skip this file and go on with the others, give the files renamed so far their old names back, or stop here and leave them as they are."),
                 ),
                 Dialog::About => (
-                    format!("Bulk Rename {}", env!("CARGO_PKG_VERSION")),
+                    format!("rd_bulk_renamer {}", env!("CARGO_PKG_VERSION")),
                     "A tool to rename many files at once, with the window and features of Thunar's Bulk Rename.\n\nCopyright (C) 2026 Rod (royrabbid). Free software under the GNU General Public License, version 3 or later.".into(),
                 ),
             };

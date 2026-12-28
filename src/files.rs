@@ -168,7 +168,7 @@ fn rename(from: &Path, to: &Path) -> io::Result<()> {
 }
 
 fn spare(path: &Path) -> PathBuf {
-    (0..).map(|n| path.with_file_name(format!(".rd_bulkrename-{}-{n}", std::process::id()))).find(|p| p.symlink_metadata().is_err()).unwrap()
+    (0..).map(|n| path.with_file_name(format!(".rd_bulk_renamer-{}-{n}", std::process::id()))).find(|p| p.symlink_metadata().is_err()).unwrap()
 }
 
 /// Renames the files, and returns every step that was done, for `undo`.

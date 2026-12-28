@@ -1,4 +1,4 @@
-# Checks everything rd_bulkrename needs, and installs only what is missing. Used by the other scripts.
+# Checks everything rd_bulk_renamer needs, and installs only what is missing. Used by the other scripts.
 min_rust=1.96
 
 have() { command -v "$1" >/dev/null 2>&1; }
@@ -21,7 +21,7 @@ rust_ok() {
 
 install_deps() {
     if ! packages_ok; then
-        echo "Installing the packages rd_bulkrename needs..."
+        echo "Installing the packages rd_bulk_renamer needs..."
         if have apt-get; then
             as_root sh -c 'apt-get update; apt-get install -y build-essential curl libxkbcommon-x11-0 libgl1 libegl1'
         elif have dnf; then
